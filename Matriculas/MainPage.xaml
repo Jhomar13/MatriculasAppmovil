@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Matriculas.MainPage"
+             Title="Registro de Matrícula">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="25"
+            Spacing="15">
+
+            <Label
+                Text="Registro de Matrícula"
+                FontSize="26"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"/>
+
+            <Label Text="Datos de la matrícula"
+                   FontSize="20"
+                   FontAttributes="Bold"/>
+
+            <Label Text="Id"/>
+            <Entry x:Name="IdEntry"
+                   Placeholder="Id de la matrícula"
+                   Keyboard="Numeric"/>
+
+            <Label Text="Estudiante"/>
+            <Entry x:Name="EstudianteEntry"
+                   Placeholder="Nombre del estudiante"/>
+
+            <Label Text="Fecha de matrícula"/>
+            <DatePicker x:Name="FechaDatePicker"/>
+
+            <Label Text="Periodo académico"/>
+            <Entry x:Name="PeriodoEntry"
+                   Placeholder="Ej. Octubre 2026 - Marzo 2027"/>
+
+            <Button Text="Registrar Matrícula"
+                    Clicked="cmdCrear_Clicked"/>
+
+            <Button Text="Leer Matrícula"
+                    Clicked="cmdLeer_Clicked"/>
+
+            <Button Text="Actualizar Matrícula"
+                    Clicked="cmdActualizar_Clicked"/>
+
+            <Button Text="Eliminar Matrícula"
+                    Clicked="cmdBorrar_Clicked"/>
+
+            <BoxView HeightRequest="1"
+                     Color="Gray"
+                     Margin="0,10"/>
+
+            <Label Text="Materias inscritas"
+                   FontSize="20"
+                   FontAttributes="Bold"/>
+
+            <Label Text="Nombre de la materia"/>
+            <Entry x:Name="MateriaEntry"
+                   Placeholder="Ej. Base de Datos"/>
+
+            <Label Text="Créditos"/>
+            <Entry x:Name="CreditosEntry"
+                   Placeholder="Número de créditos"
+                   Keyboard="Numeric"/>
+
+            <Label Text="Nivel"/>
+            <Entry x:Name="NivelEntry"
+                   Placeholder="Nivel académico"
+                   Keyboard="Numeric"/>
+
+            <Button Text="Agregar Materia"
+                    Clicked="cmdAgregarMateria_Clicked"/>
+
+            <Button Text="Actualizar Materia"
+                Clicked="cmdActualizarMateria_Clicked"/>
+
+            <Button Text="Eliminar Materia"
+                Clicked="cmdEliminarMateria_Clicked"/>
+
+
+            <CollectionView
+    x:Name="MateriasCollectionView"
+    SelectionMode="Single"
+    SelectionChanged="MateriasCollectionView_SelectionChanged">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="LightGray"
+                   Padding="10"
+                   Margin="5">
+
+                            <VerticalStackLayout Spacing="4">
+
+                                <Label Text="{Binding NombreMateria}"
+                           FontAttributes="Bold"
+                           FontSize="16"/>
+
+                                <Label Text="{Binding Creditos, StringFormat='Créditos: {0}'}"/>
+
+                                <Label Text="{Binding Nivel, StringFormat='Nivel: {0}'}"/>
+
+                            </VerticalStackLayout>
+
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+            <Button Text="Volver"
+                    Clicked="cmdVolver_Clicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

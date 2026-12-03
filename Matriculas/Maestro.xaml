@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Matriculas.Maestro"
+             Title="Matrículas">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="25"
+            Spacing="20">
+
+            <Label
+                Text="Sistema de Matrículas Académicas"
+                FontSize="26"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"/>
+
+            <Label
+                Text="Administración de matrículas"
+                FontSize="16"
+                HorizontalOptions="Center"
+                TextColor="Gray"/>
+
+            <Label Text="Buscar estudiante"
+                   FontAttributes="Bold"/>
+
+            <Entry
+                x:Name="EstudianteEntry"
+                Placeholder="Ingrese el nombre del estudiante"/>
+
+            <Button
+                x:Name="cmdBuscar"
+                Text="Buscar Matrícula"
+                Clicked="cmdBuscar_Clicked"/>
+
+            <Label
+                Text="Matrículas registradas"
+                FontSize="20"
+                FontAttributes="Bold"/>
+
+            <CollectionView
+                x:Name="MatriculasCollectionView"
+                SelectionMode="Single"
+                SelectionChanged="MatriculasCollectionView_SelectionChanged">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame
+                            BorderColor="LightGray"
+                            CornerRadius="10"
+                            Padding="15"
+                            Margin="5">
+
+                            <VerticalStackLayout Spacing="5">
+
+                                <Label
+                                    Text="{Binding Estudiante}"
+                                    FontSize="18"
+                                    FontAttributes="Bold"/>
+
+                                <Label
+                                    Text="{Binding Fecha, StringFormat='Fecha: {0}'}"/>
+
+                                <Label
+                                    Text="{Binding PeriodoAcademico, StringFormat='Periodo: {0}'}"/>
+
+                                <Label
+                                    Text="{Binding Id, StringFormat='Matrícula N.º: {0}'}"
+                                    TextColor="Gray"/>
+
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+            <Button
+                x:Name="cmdNuevo"
+                Text="Nueva Matrícula"
+                Clicked="cmdNuevo_Clicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
